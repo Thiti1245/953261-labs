@@ -1,0 +1,126 @@
+// 953261 Lab 2 — Kad Café data functions
+// Rules for this file:
+//   • Use array methods (map, filter, find, reduce, some, ...). No for / while loops.
+//   • Never change (mutate) the arrays or objects you are given — return new ones.
+//   • Each function must RETURN its result. Run `npm test` after every task.
+
+// Task 1 — map
+// Return an array of item names, in menu order.
+// menuNames(menu) → ["Thai Iced Tea", "Americano", ...]
+export function menuNames(menu) {
+  // TODO
+  const names = menu.map((item) => item.name);
+  return names;
+}
+
+// Task 2 — filter
+// Return only the items whose `available` is true.
+export function availableItems(menu) {
+  // TODO
+  const open = menu.filter((i) => i.available);
+  return open;
+}
+
+// Task 3 — find
+// Return the item with this id, or undefined if there is none.
+// findItem(menu, "F01") → { id: "F01", name: "Khao Soi", ... }
+export function findItem(menu, id) {
+  // TODO
+  const menuid = menu.find((i) => i.id === id);
+  return menuid;
+}
+
+// Task 4 — filter + map
+// Return the NAMES of the available items in one category.
+// availableIn(menu, "dessert") → ["Mango Sticky Rice", "Coconut Ice Cream"]
+export function availableIn(menu, category) {
+  // TODO
+  return menu
+    .filter((i) => i.available && i.category === category)
+    .map((i) => i.name);
+}
+
+// Task 5 — template literal + destructuring
+// Return one line of text for the menu board:
+//   "Thai Iced Tea — 45 THB"
+//   "Butterfly Pea Soda — 50 THB (sold out)"     ← when available is false
+// Hint: start with  const { name, price, available } = item;
+export function menuLine(item) {
+  // TODO
+  const { name, price, available } = item;
+  const status = available ? "" : " (sold out)";
+  return `${name} — ${price} THB${status}`;
+}
+
+// Task 6 — spread
+// Return a NEW item with the price reduced by `percent`, rounded to a whole baht.
+// The original item must not change.
+// withDiscount({ ..., price: 45 }, 10) → { ..., price: 41 }   (45 × 0.9 = 40.5 → 41)
+export function withDiscount(i, percent) {
+  // TODO
+  const discountedPrice = Math.round(i.price * (1 - percent / 100));
+  return {
+    ...i,
+    price: discountedPrice,
+  };
+}
+
+// Task 7 — reduce + find
+// Return the total price of one order in baht.
+// Each line costs  (price of that menu item) × qty.
+// orderTotal(orders[0], menu) → 160   (2 × 45 + 1 × 70)
+export function orderTotal(order, menu) {
+  return order.items.reduce((total, line) => {
+    const item = menu.find((menuItem) => menuItem.id === line.menuId);
+    return total + item.price * line.qty;
+  }, 0);
+}
+
+// Task 8 — map + reduce   (this is quiz Q10 again!)
+// Return the average order total, rounded to 2 decimal places.
+// Return 0 when there are no orders.
+export function averageOrder(orders, menu) {
+  // TODO
+  if (orders.length === 0) return 0;
+  const totals = orders.map((order) => orderTotal(order,menu));
+  const sum = totals.reduce((total, price) => total + price, 0);
+  return Number((sum / orders.length).toFixed(2));
+}
+
+// ───────────── Stretch (optional) ─────────────
+
+// Task 9 — return the NAME of the item with the highest total quantity sold.
+export function bestSeller(orders, menu) {
+  // TODO
+  const line = orders.flatMap((order) => order.items);
+  const totals = line.reduce(
+    (acc, line) => ({
+      ...acc,
+      [line.menuId]: (acc[line.menuId] ?? 0) + line.qty,
+    }), 
+    {}
+  );
+  const best = Object.entries(totals).sort((a,b) => b[1] - a[1])[0];
+  return best ? findItem(menu, best[0]).name : undefined;
+}
+
+// Task 10 — group item names by category:
+// { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
+export function namesByCategory(menu) {
+  // TODO
+  return menu.reduce(
+    (groups, { name, category }) => ({
+      ...groups,
+      [category]: [...(groups[category]??[]), name],
+    }),
+    {}
+  );
+}
+
+// Part D: My own function
+export function cheapDrinks(menu, maxPrice) {
+  return menu
+  .filter((item) => item.category === "drink" && item.available && item.price <= maxPrice)
+  .sort((a,b) => a.price - b.price)
+  .map((item) => ` ${item.name} - ${item.price} THB`);
+}
