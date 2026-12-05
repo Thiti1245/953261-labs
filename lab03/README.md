@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _Thiti Rakdamrongphorn_ |
+| **Nickname** | _Kookku_ |
+| **Student ID** | _692115022_ |
 | **Section** | 701 |
 
 ## How to run
@@ -26,8 +26,11 @@ _Add a screenshot of your page with the weather line: save it as `screenshot.png
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: why does `fetch` need `await` twice? What does your page show while it waits, and when it fails?_
+_What i learned today is that fetch need await twice because the first waits for response to start arriving 
+, And the second one , res.json(), waits for the body to be downloaded and parsed into Javascript data.
+_
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+_I used Ai to help me by explaining the code in TODO 5 and Task 8 (weather), * I did not copy the generative code
+and paste it in._
