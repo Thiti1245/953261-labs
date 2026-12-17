@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _Thiti Rakdamrongphorn_ |
+| **Nickname** | _Kookku_ |
+| **Student ID** | _692115022_ |
 | **Section** | 701 |
 
 ## How to run
@@ -21,8 +21,15 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 
 | Request | Answer |
 |---|---|
+| `GET /api/hello` | 200, a welcome message |
 | `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/menu` | 200, all 9 menu items |
+| `GET /api/menu?category=drink` | 200, only the items in that category |
+| `GET /api/menu/:id` | 200, one item · 404 if the id is unknown |
+| `POST /api/orders` | 201, the new order · 400 if `itemId` is unknown or `qty` is not a whole number of at least 1 |
+| `GET /api/orders` | 200, all orders (empty array at the start) |
+| `DELETE /api/orders/:id` | 204, no body · 404 if the id is unknown |
+| any other `/api` address | 404, `No route <method> <url>` |
 
 ## Screenshot
 
@@ -32,8 +39,9 @@ _Order two items on your page and take a screenshot: save it as `screenshot.png`
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
+_A 400 error means the request contains invalid data, such as an unknown itemId or a qty below 1, while a 404 error means the address asks for something that doesn't exist, such as /api/menu/X99. My orders are gone after a restart because they are only stored in a variable in the server's memory, not in a file or database, so the list starts empty again each time._
 
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+_i use Ai to explain task in app.js_
