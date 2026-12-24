@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _Thiti Rakdamrongphorn_ |
+| **Nickname** | _Kookku_ |
+| **Student ID** | _692115022_ |
 | **Section** | 701 |
 
 ## How to run
@@ -31,8 +31,9 @@ _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and 
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between `<% %>`, `<%= %>` and `<%- %>`? Why do we use partials?_
+_<% %> runs JavaScript, such as a loop or an if, without printing anything. <%= %> prints a value and escapes HTML, so it's safe for data, while <%- %> prints HTML as it is, so we use it for include. We use partials to write shared parts like the header and footer once, so one change updates every page that includes them._
 
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I use Ai to explain error and learn from it in app.js
