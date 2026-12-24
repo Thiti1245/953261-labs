@@ -21,8 +21,11 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Address | Template | Data it gets |
 |---|---|---|
 | `/` | `home.ejs` | `title`, `shop` |
-| _add one row for each of your routes_ | | |
-
+| `/menu` (also `?category=drink`) | `menu.ejs` | `title`, `items` |
+| `/menu/:id` | `item.ejs` | `title`, `item` |
+| `/menu/:id` with an unknown id (status 404) | `404.ejs` | `title` |
+| `/about` | `about.ejs` | `title`, `shop` |
+| any other address (status 404) | `404.ejs` | `title` |
 ## Screenshot
 
 _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and it shows here._
